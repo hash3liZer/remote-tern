@@ -189,7 +189,12 @@ cmd_add_host() {
     mkdir -p "$cfg"
     if [ -s "$file" ] && [ -n "$(tail -c1 "$file")" ]; then printf '\n' >> "$file"; fi
     if [ -n "$name" ]; then printf '%s\t%s\n' "$spec" "$name" >> "$file"; else printf '%s\n' "$spec" >> "$file"; fi
-    say "saved to $file"
+    if hosts_has "$spec"; then
+      say "saved to $file"
+    else
+      prune_file "$file" "$spec"
+      warn "this Tern doesn't read $file; add the host once with Add remote host... (Ctrl+Shift+Y / Cmd-Ctrl-N) instead"
+    fi
   fi
   "$TERN" remote hosts 2>/dev/null | sed 's/^/  /'
   say "testing..."

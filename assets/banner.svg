@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="remote-tern: connect Tern to any machine, and keep it connected">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#151b2e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7c5cff"/>
+      <stop offset="1" stop-color="#22d3ee"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#7c5cff" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#7c5cff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#ffffff" fill-opacity="0.06"/>
+    </pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#000" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="420" rx="24" fill="url(#bg)"/>
+  <rect width="1200" height="420" rx="24" fill="url(#dots)"/>
+  <circle cx="900" cy="210" r="260" fill="url(#glow)"/>
+
+  <!-- title -->
+  <g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <text x="64" y="128" font-size="64" font-weight="800" fill="#ffffff" letter-spacing="-1.5">remote-tern</text>
+    <rect x="64" y="146" width="132" height="6" rx="3" fill="url(#accent)"/>
+    <text x="64" y="200" font-size="24" fill="#c9d1f5">Connect Tern to any machine.</text>
+    <text x="64" y="232" font-size="24" fill="#c9d1f5">Keep it connected.</text>
+    <text x="64" y="282" font-size="17" fill="#8b93b8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">/remote-tern-host  ·  an agent skill</text>
+
+    <!-- chips -->
+    <g font-size="14" font-weight="600">
+      <rect x="64" y="318" width="78" height="30" rx="15" fill="#1f2640" stroke="#2f3a60"/>
+      <text x="103" y="338" text-anchor="middle" fill="#e6e9ff">macOS</text>
+      <rect x="150" y="318" width="70" height="30" rx="15" fill="#1f2640" stroke="#2f3a60"/>
+      <text x="185" y="338" text-anchor="middle" fill="#e6e9ff">Linux</text>
+      <rect x="228" y="318" width="92" height="30" rx="15" fill="#1f2640" stroke="#2f3a60"/>
+      <text x="274" y="338" text-anchor="middle" fill="#e6e9ff">Windows</text>
+      <rect x="328" y="318" width="96" height="30" rx="15" fill="#0f2a2a" stroke="#1f5c55"/>
+      <text x="376" y="338" text-anchor="middle" fill="#5eead4">Tailscale</text>
+      <rect x="432" y="318" width="58" height="30" rx="15" fill="#1d2244" stroke="#3b3f7a"/>
+      <text x="461" y="338" text-anchor="middle" fill="#a5b4fc">SSH</text>
+      <rect x="498" y="318" width="64" height="30" rx="15" fill="#2a1f3d" stroke="#5b3f86"/>
+      <text x="530" y="338" text-anchor="middle" fill="#d8b4fe">sshx</text>
+    </g>
+  </g>
+
+  <!-- links -->
+  <g fill="none" stroke-width="3" stroke-linecap="round">
+    <path d="M 860 210 C 940 210, 960 110, 1040 110" stroke="#2dd4bf" stroke-dasharray="2 9"/>
+    <path d="M 860 210 L 1040 210" stroke="#60a5fa" stroke-dasharray="2 9"/>
+    <path d="M 860 210 C 940 210, 960 310, 1040 310" stroke="#fbbf24" stroke-dasharray="2 9"/>
+  </g>
+
+  <!-- Tern window (client) -->
+  <g filter="url(#shadow)">
+    <rect x="660" y="120" width="210" height="180" rx="14" fill="#0e1424" stroke="#3a4570"/>
+    <rect x="660" y="120" width="210" height="30" rx="14" fill="#1a2138"/>
+    <rect x="660" y="136" width="210" height="14" fill="#1a2138"/>
+    <circle cx="680" cy="135" r="5" fill="#ff5f57"/>
+    <circle cx="697" cy="135" r="5" fill="#febc2e"/>
+    <circle cx="714" cy="135" r="5" fill="#28c840"/>
+    <text x="765" y="140" text-anchor="middle" font-size="12" fill="#8b93b8" font-family="ui-sans-serif, 'Segoe UI', sans-serif">Tern</text>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5">
+      <text x="676" y="176" fill="#7c5cff">❯</text><text x="690" y="176" fill="#e6e9ff">switch host</text>
+      <text x="676" y="202" fill="#5eead4">● MacBook</text>
+      <text x="676" y="224" fill="#93c5fd">● build-box</text>
+      <text x="676" y="246" fill="#fcd34d">● home-server</text>
+      <text x="676" y="276" fill="#22c55e">CONNECTED</text>
+    </g>
+  </g>
+
+  <!-- hosts -->
+  <g font-family="ui-sans-serif, 'Segoe UI', sans-serif" font-size="13">
+    <!-- laptop -->
+    <g transform="translate(1040,78)" filter="url(#shadow)">
+      <rect x="0" y="0" width="96" height="58" rx="8" fill="#13261f" stroke="#2dd4bf"/>
+      <rect x="10" y="10" width="76" height="38" rx="4" fill="#0b1a16"/>
+      <text x="16" y="34" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#5eead4">$ _</text>
+      <rect x="-10" y="58" width="116" height="8" rx="4" fill="#2dd4bf" fill-opacity="0.55"/>
+    </g>
+    <text x="1088" y="168" text-anchor="middle" fill="#5eead4">Tailscale</text>
+    <!-- server -->
+    <g transform="translate(1046,180)" filter="url(#shadow)">
+      <rect x="0" y="0" width="84" height="22" rx="5" fill="#131c33" stroke="#60a5fa"/>
+      <rect x="0" y="27" width="84" height="22" rx="5" fill="#131c33" stroke="#60a5fa"/>
+      <circle cx="14" cy="11" r="3" fill="#22c55e"/><circle cx="14" cy="38" r="3" fill="#22c55e"/>
+      <rect x="28" y="9" width="44" height="4" rx="2" fill="#60a5fa" fill-opacity="0.5"/>
+      <rect x="28" y="36" width="44" height="4" rx="2" fill="#60a5fa" fill-opacity="0.5"/>
+    </g>
+    <text x="1088" y="250" text-anchor="middle" fill="#93c5fd">LAN · UDP 8376</text>
+    <!-- desktop -->
+    <g transform="translate(1046,282)" filter="url(#shadow)">
+      <rect x="0" y="0" width="84" height="52" rx="7" fill="#2a2312" stroke="#fbbf24"/>
+      <rect x="8" y="8" width="68" height="36" rx="3" fill="#1a160b"/>
+      <rect x="34" y="52" width="16" height="10" fill="#fbbf24" fill-opacity="0.55"/>
+      <rect x="22" y="62" width="40" height="5" rx="2" fill="#fbbf24" fill-opacity="0.55"/>
+    </g>
+    <text x="1088" y="384" text-anchor="middle" fill="#fcd34d">relay · anywhere</text>
+  </g>
+</svg>

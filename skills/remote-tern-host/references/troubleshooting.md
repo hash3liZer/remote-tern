@@ -58,6 +58,14 @@ actually happened.
   start at boot: `loginctl enable-linger $USER`.
 - **Firewall:** UDP 8376 must be open for direct connections (`ufw allow 8376/udp`). The relay
   and Tailscale paths don't need it.
+- **Linux as the client:** Tern keeps its host list in `~/.config/tern/hosts` and its pins in
+  `~/.config/tern/known_hosts`.
+  - With no desktop keyring (GNOME Keyring, KWallet), Tern prints
+    `the system's secret store failed; keeping secrets in owner-only files`. That's harmless.
+  - A headless box may have no device key and no `~/.ssh` key, so `device-key` finds nothing.
+    Use `device-key --generate`.
+  - `tern` may be missing from a non-interactive shell's PATH. The scripts also look in
+    `~/.local/bin`.
 
 ## Windows host specifics
 

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 400" width="1000" height="400" role="img" aria-label="Connection paths: Tailscale preferred, LAN fastest, Stencil relay works anywhere but can drop">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#121830"/>
+    </linearGradient>
+    <marker id="arrow-t" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2dd4bf"/></marker>
+    <marker id="arrow-l" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#60a5fa"/></marker>
+    <marker id="arrow-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#fbbf24"/></marker>
+  </defs>
+  <rect width="1000" height="400" rx="20" fill="url(#bg)"/>
+
+  <g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <text x="40" y="50" font-size="22" font-weight="700" fill="#ffffff">Which way does Tern reach the host?</text>
+    <text x="40" y="76" font-size="14" fill="#8b93b8">The skill picks the first path that works, top to bottom, and saves that address in Tern.</text>
+
+    <!-- client -->
+    <rect x="40" y="110" width="150" height="250" rx="14" fill="#141b31" stroke="#3a4570"/>
+    <text x="115" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#e6e9ff">Client</text>
+    <text x="115" y="160" text-anchor="middle" font-size="12" fill="#8b93b8">Tern window + agent</text>
+    <rect x="62" y="180" width="106" height="64" rx="8" fill="#0e1424" stroke="#2f3a60"/>
+    <text x="74" y="204" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#7c5cff">❯ tern</text>
+    <text x="74" y="224" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#22c55e">CONNECTED</text>
+    <text x="115" y="300" text-anchor="middle" font-size="12" fill="#8b93b8">pins the host key</text>
+    <text x="115" y="318" text-anchor="middle" font-size="12" fill="#8b93b8">saves the address</text>
+
+    <!-- host -->
+    <rect x="810" y="110" width="150" height="250" rx="14" fill="#141b31" stroke="#3a4570"/>
+    <text x="885" y="140" text-anchor="middle" font-size="15" font-weight="700" fill="#e6e9ff">Host</text>
+    <text x="885" y="160" text-anchor="middle" font-size="12" fill="#8b93b8">tern remote serve --user</text>
+    <rect x="832" y="180" width="106" height="64" rx="8" fill="#0e1424" stroke="#2f3a60"/>
+    <text x="844" y="204" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#e6e9ff">UDP 8376</text>
+    <text x="844" y="224" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#fcd34d">relay link</text>
+    <text x="885" y="300" text-anchor="middle" font-size="12" fill="#8b93b8">accepts keys in</text>
+    <text x="885" y="318" text-anchor="middle" font-size="12" fill="#8b93b8">~/.ssh/authorized_keys</text>
+
+    <!-- lane 1: tailscale -->
+    <line x1="200" y1="150" x2="800" y2="150" stroke="#2dd4bf" stroke-width="3" marker-end="url(#arrow-t)"/>
+    <rect x="330" y="128" width="340" height="44" rx="10" fill="#0f2a2a" stroke="#1f5c55"/>
+    <text x="346" y="147" font-size="14" font-weight="700" fill="#5eead4">1 · Tailscale  <tspan font-weight="400" fill="#99f6e4">user@100.x.y.z</tspan></text>
+    <text x="346" y="164" font-size="12" fill="#7dd3c8">preferred · no relay to drop · DERP is fine</text>
+
+    <!-- lane 2: LAN -->
+    <line x1="200" y1="235" x2="800" y2="235" stroke="#60a5fa" stroke-width="3" marker-end="url(#arrow-l)"/>
+    <rect x="330" y="213" width="340" height="44" rx="10" fill="#111d36" stroke="#2c4a80"/>
+    <text x="346" y="232" font-size="14" font-weight="700" fill="#93c5fd">2 · LAN / public UDP  <tspan font-weight="400" fill="#bfdbfe">user@host</tspan></text>
+    <text x="346" y="249" font-size="12" fill="#8fb4e8">fastest · lost when the laptop changes network</text>
+
+    <!-- lane 3: relay -->
+    <path d="M 200 320 C 330 320, 350 360, 500 360 C 650 360, 670 320, 800 320" fill="none" stroke="#fbbf24" stroke-width="3" stroke-dasharray="10 7" marker-end="url(#arrow-r)"/>
+    <rect x="330" y="296" width="340" height="44" rx="10" fill="#2a2312" stroke="#6b5413"/>
+    <text x="346" y="315" font-size="14" font-weight="700" fill="#fcd34d">3 · Stencil relay  <tspan font-weight="400" fill="#fde68a">user@01…(endpoint id)</tspan></text>
+    <text x="346" y="332" font-size="12" fill="#e3c66d">works anywhere · may drop → watchdog</text>
+  </g>
+</svg>
